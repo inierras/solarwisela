@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarWiseLA | Solar Savings | Los Angeles & Orange County</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #F5A623;
+    --gold-light: #FFD07A;
+    --gold-dark: #C47E0A;
+    --navy: #0B1220;
+    --navy-mid: #131E35;
+    --navy-card: #1A2540;
+    --navy-border: rgba(245,166,35,0.18);
+    --text-primary: #F0EDE6;
+    --text-muted: #8A96AE;
+    --text-accent: #F5A623;
+    --white: #FFFFFF;
+    --success: #2EC47A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(11,18,32,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--navy-border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 2.5rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(245,166,35,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(245,166,35,0.06) 0%, transparent 60%),
+      var(--navy);
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,166,35,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,166,35,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 5rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.35);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-headline .accent { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* LEAD FORM */
+  .lead-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 20px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lead-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  }
+
+  .lead-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .lead-card-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.6rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-select { cursor: pointer; }
+
+  .form-input:focus, .form-select:focus {
+    border-color: var(--gold);
+    background: rgba(245,166,35,0.06);
+  }
+
+  .form-input::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-select option { background: var(--navy-card); color: var(--white); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.1s;
+    position: relative;
+  }
+
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-submit:active { transform: scale(0.99); }
+
+  .form-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 0.9rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .form-trust svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* SUCCESS STATE */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 2rem 0;
+  }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    background: rgba(46,196,122,0.15);
+    border: 2px solid var(--success);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+
+  .success-icon svg { width: 30px; height: 30px; color: var(--success); }
+
+  /* SECTION SHARED */
+  section { padding: 5.5rem 2.5rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.025em;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.75;
+  }
+
+  /* BENEFITS */
+  .benefits { background: var(--navy-mid); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .benefit-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .benefit-card:hover {
+    border-color: rgba(245,166,35,0.45);
+    transform: translateY(-3px);
+  }
+
+  .benefit-icon {
+    width: 48px; height: 48px;
+    background: rgba(245,166,35,0.12);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.1rem;
+  }
+
+  .benefit-icon svg { width: 24px; height: 24px; color: var(--gold); }
+
+  .benefit-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .benefit-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* HOW IT WORKS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .step-connector {
+    position: absolute;
+    top: 28px;
+    left: calc(12.5% + 28px);
+    right: calc(12.5% + 28px);
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 8px, transparent 8px, transparent 20px);
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--navy-card);
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin: 0 auto 1rem;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* SAVINGS CALCULATOR */
+  .calculator { background: var(--navy-mid); }
+
+  .calc-inner {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .calc-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .calc-value { color: var(--gold); font-weight: 600; }
+
+  .calc-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--navy-card);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .calc-results { display: grid; gap: 1rem; }
+
+  .calc-result-card {
+    background: rgba(245,166,35,0.07);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+  }
+
+  .calc-result-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .calc-result-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--gold);
+    line-height: 1.2;
+    margin-top: 4px;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1rem;
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 1.25rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--gold);
+    background: rgba(245,166,35,0.15);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--white);
+  }
+
+  .author-location {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(245,166,35,0.13) 0%, transparent 70%), var(--navy);
+    text-align: center;
+    border-top: 1px solid var(--navy-border);
+  }
+
+  .final-cta .section-title { margin: 0 auto 1rem; max-width: 600px; }
+  .final-cta .section-sub { margin: 0 auto 2rem; }
+
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 10px;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(245,166,35,0.4);
+    border-radius: 10px;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(245,166,35,0.06); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-card);
+    border-top: 1px solid var(--navy-border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--white);
+    font-size: 1rem;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* SUNRUN BADGE */
+  .sunrun-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 0.55rem 1rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2rem;
+  }
+
+  .sunrun-badge strong { color: var(--text-primary); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .lead-card { max-width: 480px; }
+    .benefits-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .step-connector { display: none; }
+    .calc-inner { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+
+  @media (max-width: 580px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Solar<span>Wise</span> LA</div>
+  <a href="#get-quote" class="nav-cta">Get Free Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Serving Los Angeles &amp; Orange County
+      </div>
+      <h1 class="hero-headline">
+        Stop Paying<br>So Much For<br><span class="accent">Electricity.</span>
+      </h1>
+      <p class="hero-sub">
+        Southern California homeowners are saving an average of $150/month by switching to solar. Find out exactly how much you can save — in 60 seconds.
+      </p>
+
+      <div class="sunrun-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        Authorized Consultant — <strong>Sunrun</strong> · America's #1 Residential Solar Company
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">$1,800+</div>
+          <div class="hero-stat-label">Avg. Annual Savings</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">26%</div>
+          <div class="hero-stat-label">Federal Tax Credit</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">$0</div>
+          <div class="hero-stat-label">Down With Financing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEAD FORM -->
+    <div class="lead-card" id="get-quote">
+      <div id="formWrap">
+        <p class="lead-card-title">Get Your Free Savings Report</p>
+        <p class="lead-card-sub">No obligation. No pushy sales. Results in 60 seconds.</p>
+
+        <form id="leadForm">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" type="text" placeholder="Your name" required id="f-name">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input class="form-input" type="tel" placeholder="(555) 000-0000" id="f-phone">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" placeholder="you@email.com" required id="f-email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">City / Area</label>
+            <select class="form-select" id="f-city">
+              <option value="">Select your area...</option>
+              <optgroup label="Los Angeles County">
+                <option>Los Angeles</option>
+                <option>Long Beach</option>
+                <option>Pasadena</option>
+                <option>Glendale</option>
+                <option>Burbank</option>
+                <option>Torrance</option>
+                <option>Santa Monica</option>
+                <option>Inglewood</option>
+                <option>Compton</option>
+                <option>Downey</option>
+                <option>El Monte</option>
+                <option>West Covina</option>
+                <option>Lancaster</option>
+                <option>Palmdale</option>
+                <option>Pomona</option>
+              </optgroup>
+              <optgroup label="Orange County">
+                <option>Anaheim</option>
+                <option>Santa Ana</option>
+                <option>Irvine</option>
+                <option>Huntington Beach</option>
+                <option>Garden Grove</option>
+                <option>Orange</option>
+                <option>Fullerton</option>
+                <option>Costa Mesa</option>
+                <option>Mission Viejo</option>
+                <option>Newport Beach</option>
+                <option>Lake Forest</option>
+                <option>Tustin</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Monthly Electric Bill</label>
+            <select class="form-select" id="f-bill">
+              <option value="">Approximate amount...</option>
+              <option>Under $100</option>
+              <option>$100 – $150</option>
+              <option>$150 – $200</option>
+              <option>$200 – $300</option>
+              <option>$300 – $400</option>
+              <option>Over $400</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Do You Own Your Home?</label>
+            <select class="form-select" id="f-own">
+              <option value="">Select...</option>
+              <option>Yes, I own my home</option>
+              <option>I'm a renter</option>
+              <option>I'm in the process of buying</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Calculate My Savings &rarr;
+          </button>
+
+          <div class="form-trust">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Your info is 100% private and never sold
+          </div>
+        </form>
+      </div>
+
+      <div class="success-state" id="successState">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:1.2rem;margin-bottom:0.5rem;">You're All Set!</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;">Thanks! I'll personally reach out within <strong style="color:var(--gold);">24 hours</strong> with your custom savings estimate and answers to any questions.</p>
+        <p style="color:var(--text-muted);font-size:0.82rem;margin-top:1rem;">— Your SolarWise LA Consultant</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="section-inner">
+    <p class="section-label">Why Go Solar Now</p>
+    <h2 class="section-title">The Smartest Financial Move<br>for Southern California Homeowners</h2>
+    <p class="section-sub">Energy costs in California are rising every year. Solar locks in your rate and puts money back in your pocket.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="benefit-title">Save $100–$250/Month</div>
+        <p class="benefit-desc">Most LA &amp; OC homeowners immediately reduce their electric bill to near zero. That's real money back in your budget every single month.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14l6-6m0 0l-3.5-3.5M15 8l3.5 3.5M5 20h14"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="8" r="1" fill="currentColor"/></svg>
+        </div>
+        <div class="benefit-title">26% Federal Tax Credit</div>
+        <p class="benefit-desc">The federal solar Investment Tax Credit lets you deduct 26% of your installation costs directly from what you owe in taxes. This is money in your pocket at tax time.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="benefit-title">Boost Home Value</div>
+        <p class="benefit-desc">Studies show solar adds an average of $15,000–$25,000 to home resale value in California. Solar isn't a cost — it's an investment in your property.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="benefit-title">$0 Down Financing</div>
+        <p class="benefit-desc">Through Sunrun, qualified homeowners can go solar with no money down. Your monthly solar payment is often less than your current electric bill — starting day one.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="benefit-title">25-Year Warranty</div>
+        <p class="benefit-desc">Every Sunrun system comes backed by a comprehensive warranty. Panels, inverter, installation — all covered. Set it and forget it for decades.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="benefit-title">Fast, Clean Installation</div>
+        <p class="benefit-desc">Most installations are completed in just one day. Sunrun handles all permits, inspections, and utility approvals. Completely hands-off for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-inner">
+    <p class="section-label">Simple Process</p>
+    <h2 class="section-title">From Quote to Savings<br>in 4 Easy Steps</h2>
+    <p class="section-sub">We make going solar completely stress-free. You focus on saving money — we handle everything else.</p>
+
+    <div class="steps-grid">
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Free Consultation</div>
+        <p class="step-desc">We review your utility bills and roof to design your custom solar solution. No cost, no commitment.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Custom Proposal</div>
+        <p class="step-desc">You receive a detailed savings report showing your exact projected savings, system size, and financing options.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">We Handle It All</div>
+        <p class="step-desc">Permits, HOA approvals, utility applications — Sunrun's team manages every step of the paperwork process.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Start Saving</div>
+        <p class="step-desc">Installation day is here. Your system powers up and your electric bill drops. You start saving immediately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calculator">
+  <div class="section-inner">
+    <p class="section-label">Savings Estimator</p>
+    <h2 class="section-title">See What You Could Save</h2>
+    <p class="section-sub">Adjust your monthly bill to get a real-time estimate of your solar savings potential.</p>
+
+    <div class="calc-inner">
+      <div>
+        <div class="calc-label">
+          <span>Monthly Electric Bill</span>
+          <span class="calc-value" id="billDisplay">$200/mo</span>
+        </div>
+        <input type="range" class="calc-slider" min="80" max="600" step="10" value="200" id="billSlider">
+
+        <div class="calc-label">
+          <span>System Ownership</span>
+          <span class="calc-value" id="ownDisplay">Purchase</span>
+        </div>
+        <input type="range" class="calc-slider" min="0" max="1" step="1" value="0" id="ownSlider">
+
+        <div class="calc-label">
+          <span>Years of Savings</span>
+          <span class="calc-value" id="yearDisplay">10 years</span>
+        </div>
+        <input type="range" class="calc-slider" min="5" max="25" step="1" value="10" id="yearSlider">
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-result-card">
+          <div class="calc-result-label">Monthly Savings Est.</div>
+          <div class="calc-result-value" id="monthlySavings">$160/mo</div>
+        </div>
+        <div class="calc-result-card">
+          <div class="calc-result-label">Annual Savings Est.</div>
+          <div class="calc-result-value" id="annualSavings">$1,920/yr</div>
+        </div>
+        <div class="calc-result-card">
+          <div class="calc-result-label" id="totalLabel">10-Year Total Savings</div>
+          <div class="calc-result-value" id="totalSavings">$19,200</div>
+        </div>
+        <a href="#get-quote" class="btn-primary" style="text-align:center;display:block;margin-top:0.5rem;">Get My Exact Numbers &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-inner">
+    <p class="section-label">Client Results</p>
+    <h2 class="section-title">Real Homeowners,<br>Real Savings</h2>
+    <p class="section-sub">Here's what LA and OC homeowners are saying after making the switch.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"My SCE bill used to be $380 a month in summer. Since going solar I'm paying $22 a month for the connection fee. I wish I had done this 5 years ago. The process was completely hands-off."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">Marcus R.</div>
+            <div class="author-location">Torrance, CA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"We were skeptical at first but the savings report was spot on. We financed with $0 down and our solar payment is less than our old electric bill. Literally saving money from month one."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JL</div>
+          <div>
+            <div class="author-name">Jennifer L.</div>
+            <div class="author-location">Irvine, CA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"As a real estate investor I was looking at this from a numbers standpoint. The ROI made total sense. Added value to my rental property and eliminated the electric expense. Double win."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DK</div>
+          <div>
+            <div class="author-name">David K.</div>
+            <div class="author-location">Pasadena, CA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="section-inner">
+    <p class="section-label">Ready to Switch?</p>
+    <h2 class="section-title">Your Electric Bill Is Too High.<br>Let's Fix That Today.</h2>
+    <p class="section-sub">Get your free personalized savings report. No obligation, no pressure — just your real numbers.</p>
+    <div class="cta-buttons">
+      <a href="#get-quote" class="btn-primary">Get Free Savings Report</a>
+      <a href="tel:+16264296457" class="btn-secondary">Call / Text (626) 429-6457</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Solar<span>Wise</span> LA</div>
+  <div>Authorized Sunrun Consultant · LA &amp; OC · (626) 429-6457</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#get-quote">Get Quote</a>
+    <a href="tel:+16264296457">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // CALCULATOR
+  const billSlider = document.getElementById('billSlider');
+  const ownSlider = document.getElementById('ownSlider');
+  const yearSlider = document.getElementById('yearSlider');
+
+  function updateCalc() {
+    const bill = parseInt(billSlider.value);
+    const own = parseInt(ownSlider.value);
+    const years = parseInt(yearSlider.value);
+    const rate = own === 0 ? 0.80 : 0.72;
+    const monthly = Math.round(bill * rate);
+    const annual = monthly * 12;
+    const total = annual * years;
+
+    document.getElementById('billDisplay').textContent = '$' + bill + '/mo';
+    document.getElementById('ownDisplay').textContent = own === 0 ? 'Purchase' : 'Lease / PPA';
+    document.getElementById('yearDisplay').textContent = years + ' years';
+    document.getElementById('monthlySavings').textContent = '$' + monthly + '/mo';
+    document.getElementById('annualSavings').textContent = '$' + annual.toLocaleString() + '/yr';
+    document.getElementById('totalSavings').textContent = '$' + total.toLocaleString();
+    document.getElementById('totalLabel').textContent = years + '-Year Total Savings';
+  }
+
+  billSlider.addEventListener('input', updateCalc);
+  ownSlider.addEventListener('input', updateCalc);
+  yearSlider.addEventListener('input', updateCalc);
+  updateCalc();
+
+  // FORM SUBMIT → FORMSPREE → YOUR EMAIL
+  document.getElementById('leadForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = this.querySelector('.btn-submit');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const fullName = document.getElementById('f-name').value.trim();
+    const email    = document.getElementById('f-email').value.trim();
+    const phone    = document.getElementById('f-phone').value.trim();
+    const city     = document.getElementById('f-city').value;
+    const bill     = document.getElementById('f-bill').value;
+    const ownsHome = document.getElementById('f-own').value;
+
+    if (!fullName || !email) {
+      btn.textContent = 'Calculate My Savings →';
+      btn.disabled = false;
+      return;
+    }
+
+    const payload = new FormData();
+    payload.append('access_key',        '3b6816c5-9397-498f-8cd5-bf9cdddbc1a2');
+    payload.append('Name',              fullName);
+    payload.append('Email',             email);
+    payload.append('Phone',             phone || 'Not provided');
+    payload.append('City',              city  || 'Not selected');
+    payload.append('Monthly Bill',      bill  || 'Not selected');
+    payload.append('Owns Home',         ownsHome || 'Not selected');
+    payload.append('Lead Source',       'SolarWiseLA Website');
+    payload.append('subject',           '🌞 New Solar Lead: ' + fullName + ' — ' + city);
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: payload,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        document.getElementById('formWrap').style.display = 'none';
+        document.getElementById('successState').style.display = 'block';
+      } else {
+        throw new Error('Formspree error');
+      }
+    } catch (err) {
+      btn.textContent = 'Try Again';
+      btn.disabled = false;
+      btn.style.background = '#e05252';
+      setTimeout(() => {
+        btn.textContent = 'Calculate My Savings →';
+        btn.style.background = '';
+      }, 3000);
+    }
+  });
+</script>
+</body>
+</html>
